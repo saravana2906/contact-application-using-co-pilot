@@ -1,0 +1,35 @@
+This document continuation of base-chat and contains frontend related implementation details.
+
+Frontend should be Angular.
+
+It should use Angular OAuth2 OIDC library with grant type of Auhtorization code + pkce .
+you can refer keycloak related details like JWK url , well known url , client id every thing , refer keycloak fodler and Dockerfile.keycloak for details of client id of contact-app.
+
+
+Pages:
+1. Sign Up/ Sign In Page
+2. Sign Up Success Page
+3. Home Page show details from ID token .It should contain menu bar with one option to go to contacts page
+4. On Contacts page - it should call get all contacts api
+5. should display this information details in ag-grid table
+ag-grid table details 
+contact id should be hidden data column
+contact name
+email id
+List of Phones number
+It should not display contact id , contact phone id , user id in grid.
+Each row should also have check box used for selection of update or delete.
+6. On Selecting record and clicking update on top of the table, it should open pop up and display contact update form
+Update FOrm should Display like this 
+COntact name 
+contact email
+Phone numbers in Table list Two column table. On top this table , Add phone number button should be there to add new row into the table and user can enter the new phone number.Next cell should have create button and it should be enabled only one when we enter phone number of length 10.
+On clicking create phone number should be created and screen should be refreshed pop up should be updated with latets details.
+Contact phone id will be hidden column for each row.It will used for deletion / updation.
+first column should have phone number in text box  and next column should have delete button.
+If only one number is there delete button should be disabled and greyed out.
+Delete should be enabled when more than one phone number available for the contact.
+Update on contact name and email should call contact update api - refer #base-chat.
+update on contact phone - should use update contact phone api. - refer #base-chat file.
+7. In contact update form itself , we should Add phone number on 
+8. On Selecting record and clicking delete on top of the table. Contact delete end point should be called and entire contact should be deleted and refresh the table.

@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: contacts
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/contact_app}
+    username: ${SPRING_DATASOURCE_USERNAME:contact_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:contact_app}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI:http://localhost:8080/realms/contact-app}
+          jwk-set-uri: ${JWT_JWK_SET_URI:http://localhost:8080/realms/contact-app/protocol/openid-connect/certs}

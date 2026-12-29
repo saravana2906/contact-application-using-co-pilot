@@ -1,0 +1,235 @@
+{
+  "realm": "contact-app",
+  "enabled": true,
+  "displayName": "Contact Application",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "roles": {
+    "client": {
+      "contact-app": [
+        {
+          "name": "ADMIN",
+          "description": "Administrator access to contact management"
+        },
+        {
+          "name": "USER",
+          "description": "Standard contact management access"
+        }
+      ]
+    }
+  },
+  "clientScopes": [
+    {
+      "name": "profile",
+      "description": "OpenID Connect built-in scope: profile",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true",
+        "consent.screen.text": "${profileScopeConsentText}"
+      }
+    },
+    {
+      "name": "email",
+      "description": "OpenID Connect built-in scope: email",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true",
+        "consent.screen.text": "${emailScopeConsentText}"
+      }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "contact-app",
+      "name": "Contact Application Angular Client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "offline_access"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "given_name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "firstName",
+            "claim.name": "given_name",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false"
+          }
+        },
+        {
+          "name": "family_name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "lastName",
+            "claim.name": "family_name",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false"
+          }
+        },
+        {
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "email",
+            "claim.name": "email",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false"
+          }
+        },
+        {
+          "name": "phone_number",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "phoneNumber",
+            "claim.name": "phone_number",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false"
+          }
+        },
+        {
+          "name": "contact-app-client-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-client-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "usermodel.clientRoleMapping.clientId": "contact-app",
+            "usermodel.clientRoleMapping.rolePrefix": "",
+            "claim.name": "resource_access.contact-app.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "username": "sara@gmail.com",
+      "enabled": true,
+      "email": "sara@gmail.com",
+      "firstName": "Saravana",
+      "lastName": "Perumal",
+      "emailVerified": true,
+      "attributes": {
+        "phoneNumber": [
+          "9911223344"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ContactDemo2026!",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "contact-app": [
+          "ADMIN"
+        ]
+      }
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "username": "john@gmail.com",
+      "enabled": true,
+      "email": "john@gmail.com",
+      "firstName": "John",
+      "lastName": "Carter",
+      "emailVerified": true,
+      "attributes": {
+        "phoneNumber": [
+          "2345678901"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ContactDemo2026!",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "contact-app": [
+          "USER"
+        ]
+      }
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "username": "joan@gmail.com",
+      "enabled": true,
+      "email": "joan@gmail.com",
+      "firstName": "Sarah",
+      "lastName": "Joan",
+      "emailVerified": true,
+      "attributes": {
+        "phoneNumber": [
+          "6677889911"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ContactDemo2026!",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "contact-app": [
+          "USER"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+.app-nav {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  background: white;
+  border-bottom: 1px solid #e5e9f0;
+}
+.app-nav a {
+  color: #475467;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.app-nav a.active { background: #edf2fb; color: #3159a5; }
+.app-nav button { margin-left: auto; }
+main { min-height: calc(100vh - 64px); }
+@media (max-width: 767px) {
+  .app-nav { height: 56px; padding: 0 12px; }
+  .app-nav a { padding: 8px; }
+  main { min-height: calc(100vh - 56px); }
+}

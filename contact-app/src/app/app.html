@@ -1,0 +1,10 @@
+@if (auth.hasValidAccessToken()) {
+  <nav class="app-nav" aria-label="Main navigation">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/contacts" routerLinkActive="active">Contacts</a>
+    <button type="button" (click)="auth.logout()">Sign Out</button>
+  </nav>
+}
+<main>
+  <router-outlet />
+</main>
